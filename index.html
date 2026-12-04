@@ -1,148 +1,331 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Spoilage Formulas – Super Simple</title>
+<title>Process Costing: WA, FIFO, Spoilage and Rework, Made Visual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--tx:#1b2333;--mut:#5b667a;--bd:#dde3ee;
---blue:#1d6fe8;--blueb:#e3eeff;--green:#12905a;--greenb:#dcf5e9;--orange:#d9701a;--orangeb:#ffeedd;--red:#d62f3f;--redb:#ffe3e6;--pur:#7a3fd1;--purb:#eee3ff;--yel:#fff3b8;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141c;--card:#1a2030;--tx:#eef2fa;--mut:#9aa6bd;--bd:#2d3650;
---blue:#6aa6ff;--blueb:#1b2e52;--green:#4fd69b;--greenb:#123a2a;--orange:#ffa75a;--orangeb:#4a2e12;--red:#ff7a88;--redb:#4a1a20;--pur:#b992ff;--purb:#31214f;--yel:#4d4410}}
-:root[data-theme="dark"]{--bg:#10141c;--card:#1a2030;--tx:#eef2fa;--mut:#9aa6bd;--bd:#2d3650;--blue:#6aa6ff;--blueb:#1b2e52;--green:#4fd69b;--greenb:#123a2a;--orange:#ffa75a;--orangeb:#4a2e12;--red:#ff7a88;--redb:#4a1a20;--pur:#b992ff;--purb:#31214f;--yel:#4d4410}
+:root{--bg:#f4f6fb;--card:#fff;--text:#1d2433;--muted:#5a6479;--line:#dde2ee;
+--dm:#1d4ed8;--dmbg:#dbe7ff;--cc:#c2410c;--ccbg:#ffe6d3;--done:#15803d;--donebg:#d9f5e3;
+--wip:#6d28d9;--wipbg:#e9defd;--beg:#92400e;--begbg:#fdf0b8;--wa:#1d4ed8;--fifo:#0f766e;--nm:#0e7490;--nmbg:#d3f1f8;--ab:#b91c1c;--abbg:#fde0e0;--rw:#be185d;--rwbg:#fde2ef;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141d;--card:#1a2030;--text:#eef1f8;--muted:#a1abc0;--line:#2d3550;
+--dm:#8db4ff;--dmbg:#1e3a8a66;--cc:#ffab7a;--ccbg:#9a341266;--done:#6ee79a;--donebg:#15803d55;
+--wip:#c4a8ff;--wipbg:#6d28d966;--beg:#fcd34d;--begbg:#a1620755;--wa:#8db4ff;--fifo:#5eead4;--nm:#67e8f9;--nmbg:#0e749066;--ab:#ff8a8a;--abbg:#b91c1c66;--rw:#f9a8d4;--rwbg:#be185d66;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10141d;--card:#1a2030;--text:#eef1f8;--muted:#a1abc0;--line:#2d3550;
+--dm:#8db4ff;--dmbg:#1e3a8a66;--cc:#ffab7a;--ccbg:#9a341266;--done:#6ee79a;--donebg:#15803d55;
+--wip:#c4a8ff;--wipbg:#6d28d966;--beg:#fcd34d;--begbg:#a1620755;--wa:#8db4ff;--fifo:#5eead4;--nm:#67e8f9;--nmbg:#0e749066;--ab:#ff8a8a;--abbg:#b91c1c66;--rw:#f9a8d4;--rwbg:#be185d66;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:14px;max-width:760px;margin-inline:auto}
-h1{font-size:24px;margin:6px 0 4px}
-.sub{color:var(--mut);margin:0 0 14px}
-.legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-h2{font-size:19px;margin:26px 0 10px;padding:10px 14px;border-radius:12px;color:#fff;background:linear-gradient(90deg,#1d6fe8,#7a3fd1)}
-.card{background:var(--card);border:1px solid var(--bd);border-left:6px solid var(--blue);border-radius:14px;padding:12px 14px;margin:10px 0}
-.card.g{border-left-color:var(--green)}.card.o{border-left-color:var(--orange)}.card.r{border-left-color:var(--red)}.card.p{border-left-color:var(--pur)}
-.card h3{margin:0 0 8px;font-size:16px}
-.f{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700;margin:6px 0;font-size:15px}
-.chip{display:inline-block;padding:5px 10px;border-radius:10px;font-weight:700}
-.b{background:var(--blueb);color:var(--blue)}.g{background:var(--greenb);color:var(--green)}.o{background:var(--orangeb);color:var(--orange)}.r{background:var(--redb);color:var(--red)}.p{background:var(--purb);color:var(--pur)}
-.op{font-size:20px;font-weight:800;color:var(--mut)}
-.res{background:var(--yel);color:var(--tx);border-radius:10px;padding:5px 10px}
-.ex{margin-top:8px;background:var(--bg);border:2px dashed var(--bd);border-radius:12px;padding:8px 12px;font-size:15px}
-.ex b{color:var(--green)}
-.tag{font-size:12px;font-weight:800;letter-spacing:.5px;color:var(--mut);display:block;margin-bottom:2px}
-.steps{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.step{flex:1 1 90px;text-align:center;padding:8px 4px;border-radius:12px;font-weight:700;font-size:13px;color:#fff}
-.s1{background:#1d6fe8}.s2{background:#12905a}.s3{background:#d9701a}.s4{background:#7a3fd1}.s5{background:#d62f3f}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.two>div{border-radius:14px;padding:10px 12px;font-size:14px}
-.nb{background:var(--greenb);border:2px solid var(--green)}.ab{background:var(--redb);border:2px solid var(--red)}
-.two h3{margin:0 0 6px;font-size:16px}
-.tip{background:var(--yel);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:15px}
-.ov{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px}
-td,th{border:1px solid var(--bd);padding:6px 8px;text-align:center}
-th{background:var(--blueb);color:var(--blue)}
-@media (max-width:480px){.two{grid-template-columns:1fr}}
-</style></head><body>
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.7rem;line-height:1.2;margin:8px 0 6px}
+h2{font-size:1.3rem;margin:0 0 4px}
+h3{font-size:1.02rem;margin:18px 0 8px}
+p{margin:6px 0}
+.sub{color:var(--muted);margin:0 0 18px}
+.t{display:inline-block;padding:1px 9px;border-radius:999px;font-weight:600;font-size:.9em;white-space:nowrap}
+.dm{background:var(--dmbg);color:var(--dm)}.cc{background:var(--ccbg);color:var(--cc)}
+.nm{background:var(--nmbg);color:var(--nm)}.ab{background:var(--abbg);color:var(--ab)}.rw{background:var(--rwbg);color:var(--rw)}.done{background:var(--donebg);color:var(--done)}.wip{background:var(--wipbg);color:var(--wip)}.beg{background:var(--begbg);color:var(--beg)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.band{border-radius:18px;padding:16px 18px;margin:34px 0 14px;color:#fff}
+.band.sp{background:#b91c1c}.band.rw{background:#be185d}.band.wa{background:#1d4ed8}.band.fifo{background:#0f766e}
+.band p{margin:2px 0 0;opacity:.95}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.step{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff}
+.sp-n{background:#b91c1c}.rw-n{background:#be185d}.wa-n{background:#1d4ed8}.fifo-n{background:#0f766e}
+.step b.ttl{display:block;margin-bottom:4px}
+.f{background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;font-size:.95rem;overflow-x:auto}
+.warn{border-left:5px solid var(--beg);background:var(--begbg);border-radius:10px;padding:10px 12px;margin:10px 0}
+.given{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.box{border-radius:12px;padding:10px;background:var(--bg);border:1px solid var(--line);font-size:.92rem}
+.box b{display:block}
+.bar{display:flex;height:38px;border-radius:10px;overflow:hidden;margin:6px 0 2px;font-size:.78rem;font-weight:600;border:1px solid var(--line)}
+.bar>div{display:grid;place-items:center;white-space:nowrap;overflow:hidden;min-width:0}
+.cap{font-size:.84rem;color:var(--muted);margin:0 0 8px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.res div{border-radius:14px;padding:12px;text-align:center}
+.res .n{font-size:1.5rem;font-weight:700;display:block}
+.chk{background:var(--donebg);color:var(--done);border-radius:10px;padding:8px 12px;font-weight:600;margin:8px 0}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vs>div{border-radius:14px;padding:12px;border:2px solid}
+.vs .a{border-color:var(--wa)}.vs .b{border-color:var(--fifo)}
+.vs h3{margin-top:0}
+.vs ul{padding-left:18px;margin:6px 0}
+@media (max-width:520px){.vs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Process Costing, Made Visual</h1>
+<p class="sub">Weighted Average (WA), FIFO, Spoilage and Rework. Every color means one thing, so you can follow it at a glance.</p>
 
-<h1>🧮 Spoilage Formulas, Made Easy</h1>
-<p class="sub">Every formula in a colored box, then a tiny example. Colors mean the same thing everywhere.</p>
-<div class="legend"><span class="chip b">Units</span><span class="chip g">Good / Money in</span><span class="chip o">Cost per unit</span><span class="chip r">Loss / Minus</span><span class="chip p">Spoilage</span></div>
-
-<h2>1️⃣ What is spoilage?</h2>
-<div class="tip">Spoiled units = bad units. They are <b>100% complete</b> because we check at the <b>end</b>. They are sold cheap (as “seconds”).</div>
-<div class="two">
-<div class="nb"><h3>✅ Normal</h3>It always happens. Small and expected.<br><b>Its cost is added to the good units.</b><br>Sale value is <b>subtracted</b> from cost.</div>
-<div class="ab"><h3>⚠️ Abnormal</h3>It should NOT happen. Avoidable.<br><b>Its cost is a separate LOSS.</b><br>Sale value is <b>revenue</b>.</div>
+<div class="legend">
+<span class="t dm">DM = materials</span><span class="t cc">CC = conversion</span><span class="t beg">Beginning WIP</span><span class="t done">Completed units</span><span class="t wip">Ending WIP</span><span class="t nm">Normal spoilage</span><span class="t ab">Abnormal spoilage</span><span class="t rw">Rework</span>
 </div>
 
-<h2>2️⃣ Spoilage units</h2>
-<div class="card p"><h3>Normal spoilage units (Version A: % of good units)</h3>
-<div class="f"><span class="chip p">Normal</span><span class="op">=</span><span class="chip b">Good units</span><span class="op">×</span><span class="chip o">Normal rate %</span></div>
-<div class="ex"><span class="tag">EXAMPLE</span>1,000 good × 10% = <b>100 normal</b></div></div>
+<div class="card">
+<h3 style="margin-top:0">What is an equivalent unit (EU)?</h3>
+<p>It means: how many <b>whole units</b> of work were done. If 100 units are 50% done, that is 50 EU.</p>
+<div class="bar" style="max-width:340px"><div style="width:50%;background:var(--wip);color:#fff">50 done</div><div style="width:50%;background:var(--wipbg);color:var(--wip)">50 left</div></div>
+<p class="cap">100 units that are 50% done = 50 EU</p>
+</div>
 
-<div class="card p"><h3>Normal spoilage units (Version B: % of all spoiled)</h3>
-<div class="f"><span class="chip p">Normal</span><span class="op">=</span><span class="chip p">Total spoiled</span><span class="op">×</span><span class="chip o">Normal %</span></div>
-<div class="ex"><span class="tag">EXAMPLE</span>500 spoiled × 80% = <b>400 normal</b></div></div>
+<div class="card">
+<h3 style="margin-top:0">How much of the ending WIP is done?</h3>
+<p><span class="t dm">Added at start</span> (DM, transferred-in) = <b>100%</b></p>
+<p><span class="t dm">Added at end</span> = <b>0%</b></p>
+<p><span class="t cc">Added gradually</span> (CC) = the <b>% in the problem</b></p>
+<p><span class="t beg">Added at a midpoint</span> = <b>100%</b> if past it, else <b>0%</b></p>
+</div>
 
-<div class="card r"><h3>Abnormal spoilage units</h3>
-<div class="f"><span class="chip r">Abnormal</span><span class="op">=</span><span class="chip p">Total spoiled</span><span class="op">−</span><span class="chip p">Normal</span></div>
-<div class="ex"><span class="tag">EXAMPLE</span>120 − 100 = <b>20 abnormal</b></div>
-<div class="tip" style="margin-bottom:0">⚠️ If Normal is <b>bigger</b> than total spoiled → Abnormal = <b>0</b>, and Normal = total spoiled. (Ex: allowed 200, only 120 spoiled → normal 120, abnormal 0.)</div></div>
+<!-- ============ WA ============ -->
+<div class="band wa"><h2>Part 1: Weighted Average (WA)</h2><p>Mixes old cost and new cost together.</p></div>
 
-<h2>3️⃣ Money for spoilage (simple case)</h2>
-<div class="card g"><h3>Cost of good units (with normal spoilage)</h3>
-<div class="f"><span class="chip g">Cost</span><span class="op">=</span><span class="chip b">Good units</span><span class="op">×</span><span class="chip o">Cost/unit</span><span class="op">+</span><span class="chip p">Normal units</span><span class="op">×</span><span class="chip o">Cost/unit</span></div>
-<div class="ex"><span class="tag">EXAMPLE ($50 per unit)</span>1,000×50 + 100×50 = 50,000 + 5,000 = <b>$55,000</b></div></div>
-<div class="card r"><h3>Loss from abnormal spoilage</h3>
-<div class="f"><span class="chip r">Loss</span><span class="op">=</span><span class="chip r">Abnormal units</span><span class="op">×</span><span class="chip o">Cost/unit</span></div>
-<div class="ex"><span class="tag">EXAMPLE</span>20 × $50 = <b>$1,000 loss</b></div></div>
+<div class="card">
+<div class="step"><div class="num wa-n">1</div><div><b class="ttl">Units</b>
+<div class="f"><span class="t done">Completed</span> = <span class="t beg">Beg WIP</span> + Started − <span class="t wip">End WIP</span></div></div></div>
+</div>
+<div class="card">
+<div class="step"><div class="num wa-n">2</div><div><b class="ttl">Equivalent units (do DM and CC separately)</b>
+<div class="f">EU = <span class="t done">Completed</span> + (<span class="t wip">End WIP</span> × % done)</div></div></div>
+</div>
+<div class="card">
+<div class="step"><div class="num wa-n">3</div><div><b class="ttl">Total cost</b>
+<div class="f">Total cost = <span class="t beg">Beg WIP cost</span> + Current cost</div></div></div>
+</div>
+<div class="card">
+<div class="step"><div class="num wa-n">4</div><div><b class="ttl">Cost per unit</b>
+<div class="f">Cost per unit = Total cost ÷ EU</div>
+<div class="f">Full cost per unit = <span class="t dm">DM per unit</span> + <span class="t cc">CC per unit</span></div></div></div>
+</div>
+<div class="card">
+<div class="step"><div class="num wa-n">5</div><div><b class="ttl">Assign the cost</b>
+<div class="f"><span class="t done">Completed cost</span> = Completed units × Full cost per unit</div>
+<div class="f"><span class="t wip">End WIP cost</span> = (End WIP × DM % × <span class="t dm">DM/u</span>) + (End WIP × CC % × <span class="t cc">CC/u</span>)</div></div></div>
+</div>
+<div class="chk">Check: Completed cost + End WIP cost = Beg WIP cost + Current cost</div>
+<div class="warn"><b>Remember:</b> in WA, the Beg WIP cost is <b>added in</b> to the cost per unit.</div>
 
-<h2>4️⃣ The 5 steps (FIFO)</h2>
-<div class="steps"><div class="step s1">1 Physical units</div><div class="step s2">2 Equivalent units</div><div class="step s3">3 Total cost</div><div class="step s4">4 Cost / unit</div><div class="step s5">5 Assign cost</div></div>
+<h3>WA example</h3>
+<div class="given">
+<div class="box"><span class="t beg">Beg WIP</span><b>100 units</b>DM $100, CC $50</div>
+<div class="box"><span class="t done">Started</span><b>400 units</b></div>
+<div class="box"><span class="t wip">End WIP</span><b>200 units</b>DM 100%, CC 50%</div>
+<div class="box"><span class="t cc">Current cost</span><b>DM $900</b>CC $750</div>
+</div>
 
-<div class="card"><h3>Step 1 – Physical units (inputs = outputs)</h3>
-<div class="f"><span class="tag">INPUTS</span><span class="chip b">Beg WIP</span><span class="op">+</span><span class="chip b">Started</span></div>
-<div class="f"><span class="tag">OUTPUTS</span><span class="chip b">From Beg WIP</span><span class="op">+</span><span class="chip b">Started &amp; completed</span><span class="op">+</span><span class="chip r">Abnormal</span><span class="op">+</span><span class="chip b">End WIP</span></div>
-<div class="f"><span class="chip b">Started &amp; completed</span><span class="op">=</span><span class="chip g">Completed units</span><span class="op">−</span><span class="chip b">Beg WIP</span></div>
-<div class="ex"><span class="tag">EXAMPLE (Process A)</span>Inputs 300 + 2,000 = 2,300<br>Completed (good 1,600 + normal 400) = 2,000<br>Started &amp; completed = 2,000 − 300 = <b>1,700</b><br>Check: 300 + 1,700 + 100 + 200 = <b>2,300 ✓</b></div></div>
+<div class="card">
+<b>Step 1: Units</b>
+<p>Completed = 100 + 400 − 200 = <span class="t done">300 units</span></p>
+</div>
+<div class="card">
+<b>Step 2: Equivalent units</b>
+<p><span class="t dm">DM</span> = 300 + (200 × 100%) = <b>500</b></p>
+<div class="bar"><div style="width:60%;background:var(--done);color:#fff">300 completed</div><div style="width:40%;background:var(--wip);color:#fff">200 end WIP</div></div>
+<p><span class="t cc">CC</span> = 300 + (200 × 50%) = <b>400</b></p>
+<div class="bar"><div style="width:75%;background:var(--done);color:#fff">300 completed</div><div style="width:25%;background:var(--wip);color:#fff">100</div></div>
+<p class="cap">Purple is smaller for CC because ending WIP is only half done.</p>
+</div>
+<div class="card">
+<b>Step 3: Total cost</b>
+<p><span class="t dm">DM</span> = $100 + $900 = <b>$1,000</b></p>
+<p><span class="t cc">CC</span> = $50 + $750 = <b>$800</b></p>
+</div>
+<div class="card">
+<b>Step 4: Cost per unit</b>
+<p><span class="t dm">DM</span> = $1,000 ÷ 500 = <b>$2</b></p>
+<p><span class="t cc">CC</span> = $800 ÷ 400 = <b>$2</b></p>
+<p>Full cost per unit = $2 + $2 = <b>$4</b></p>
+</div>
+<div class="card">
+<b>Step 5: Assign</b>
+<p><span class="t done">Completed</span> = 300 × $4 = <b>$1,200</b></p>
+<p><span class="t wip">End WIP</span> = (200 × $2) + (100 × $2) = $400 + $200 = <b>$600</b></p>
+</div>
+<div class="res">
+<div style="background:var(--donebg);color:var(--done)">Completed<span class="n">$1,200</span></div>
+<div style="background:var(--wipbg);color:var(--wip)">Ending WIP<span class="n">$600</span></div>
+</div>
+<div class="chk">Check: $1,200 + $600 = $1,800 = $150 + $1,650 ✓</div>
 
-<div class="card g"><h3>Step 2 – Equivalent units (EU)</h3>
-<div class="ov"><table><tr><th>Row</th><th>Formula</th></tr>
-<tr><td>From Beg WIP</td><td>Units × (100% − DOC)</td></tr>
-<tr><td>Started &amp; completed</td><td>Units × 100%</td></tr>
-<tr><td>Abnormal spoilage</td><td>Units × 100%</td></tr>
-<tr><td>End WIP</td><td>Units × DOC %</td></tr></table></div>
-<div class="f" style="margin-top:8px"><span class="chip g">Total EU</span><span class="op">=</span><span class="op">add all 4 rows</span></div>
-<div class="ex"><span class="tag">EXAMPLE – Conversion (CC)</span>300×(1−⅓)=200 · 1,700 · 100 · 200×½=100 → <b>2,100</b><br><span class="tag" style="margin-top:6px">EXAMPLE – Material (DM, added at start)</span>0 · 1,700 · 100 · 200×100%=200 → <b>2,000</b></div>
-<p style="margin:8px 0 0;color:var(--mut);font-size:14px">DOC = Degree Of Completion. Do DM and CC in separate columns.</p></div>
+<!-- ============ FIFO ============ -->
+<div class="band fifo"><h2>Part 2: FIFO</h2><p>Keeps old cost separate. Only counts new work.</p></div>
 
-<div class="card o"><h3>Step 3 – Total cost</h3>
-<div class="f"><span class="chip g">Total cost</span><span class="op">=</span><span class="chip g">Beg WIP cost</span><span class="op">+</span><span class="chip g">Cost added now</span></div>
-<div class="ex"><span class="tag">EXAMPLE</span>2,900 + 10,300 = <b>$13,200</b></div></div>
+<div class="card">
+<div class="step"><div class="num fifo-n">1</div><div><b class="ttl">Units</b>
+<div class="f"><span class="t done">Completed</span> = <span class="t beg">Beg WIP</span> + Started − <span class="t wip">End WIP</span></div>
+<div class="f">Started and completed = Completed − <span class="t beg">Beg WIP</span></div></div></div>
+</div>
+<div class="card">
+<div class="step"><div class="num fifo-n">2</div><div><b class="ttl">Equivalent units (do DM and CC separately)</b>
+<div class="f">EU = <span class="t beg">Beg WIP × (1 − % done)</span> + <span class="t done">Started and completed</span> + <span class="t wip">End WIP × % done</span></div>
+<p class="cap">Three slices: finish the old units, do the new units, start the ending units.</p></div></div>
+</div>
+<div class="card">
+<div class="step"><div class="num fifo-n">3</div><div><b class="ttl">Total cost</b>
+<div class="f">Use <b>current cost only</b>. Do not add Beg WIP cost.</div></div></div>
+</div>
+<div class="card">
+<div class="step"><div class="num fifo-n">4</div><div><b class="ttl">Cost per unit</b>
+<div class="f">Cost per unit = Current cost ÷ EU</div>
+<div class="f">Full cost per unit = <span class="t dm">DM per unit</span> + <span class="t cc">CC per unit</span></div></div></div>
+</div>
+<div class="card">
+<div class="step"><div class="num fifo-n">5</div><div><b class="ttl">Assign the cost</b>
+<div class="f"><span class="t done">Completed cost</span> = <span class="t beg">Beg WIP cost</span> + Cost to finish Beg WIP + (Started and completed × Full cost per unit)</div>
+<div class="f">Cost to finish Beg WIP = (Beg WIP × (1 − DM %) × <span class="t dm">DM/u</span>) + (Beg WIP × (1 − CC %) × <span class="t cc">CC/u</span>)</div>
+<div class="f"><span class="t wip">End WIP cost</span> = (End WIP × DM % × <span class="t dm">DM/u</span>) + (End WIP × CC % × <span class="t cc">CC/u</span>)</div></div></div>
+</div>
+<div class="chk">Check: Completed cost + End WIP cost = Beg WIP cost + Current cost</div>
+<div class="warn"><b>Remember:</b> in FIFO, the Beg WIP cost is <b>kept separate</b> and goes straight to completed units.</div>
 
-<div class="card o"><h3>Step 4 – Cost per unit (FIFO uses ONLY cost added now)</h3>
-<div class="f"><span class="chip o">Cost/unit</span><span class="op">=</span><span class="chip g">Cost added now</span><span class="op">÷</span><span class="chip g">EU</span></div>
-<div class="ex"><span class="tag">EXAMPLE</span>DM 4,000 ÷ 2,000 = $2 · CC 6,300 ÷ 2,100 = $3 → <b>$5 total</b></div></div>
+<h3>FIFO example</h3>
+<div class="given">
+<div class="box"><span class="t beg">Beg WIP</span><b>100 units</b>DM 100%, CC 50%<br>Cost: DM $100, CC $50</div>
+<div class="box"><span class="t done">Started</span><b>400 units</b></div>
+<div class="box"><span class="t wip">End WIP</span><b>200 units</b>DM 100%, CC 50%</div>
+<div class="box"><span class="t cc">Current cost</span><b>DM $800</b>CC $700</div>
+</div>
 
-<div class="card r"><h3>Step 5 – Assign the cost</h3>
-<div class="f"><span class="tag">A. FROM BEG WIP</span></div>
-<div class="f"><span class="chip g">Old cost</span><span class="op">+</span><span class="chip b">Beg units</span><span class="op">×</span><span class="chip o">(1 − DOC)</span><span class="op">×</span><span class="chip o">Cost/unit</span></div>
-<div class="f"><span class="tag">B. STARTED &amp; COMPLETED</span></div>
-<div class="f"><span class="chip b">Units</span><span class="op">×</span><span class="chip o">Total cost/unit</span></div>
-<div class="f"><span class="tag">C. COMPLETED (incl. normal spoilage)</span></div>
-<div class="f"><span class="chip g">A</span><span class="op">+</span><span class="chip g">B</span></div>
-<div class="f"><span class="tag">D. NET COST TRANSFERRED</span></div>
-<div class="f"><span class="chip g">C</span><span class="op">−</span><span class="chip r">Normal units × sale price</span></div>
-<div class="f"><span class="tag">E. TRANSFER PRICE PER UNIT</span></div>
-<div class="f"><span class="chip o">Price</span><span class="op">=</span><span class="chip g">Net cost</span><span class="op">÷</span><span class="chip b">GOOD units</span></div>
-<div class="ex"><span class="tag">EXAMPLE (Process A)</span>A: 2,900 + 300×(1−⅓)×$3 = 2,900 + 600<br>(DM part = 300×0%×$2 = 0)<br>B: 1,700 × $5 = 8,500<br>C: 2,900 + 600 + 8,500 = <b>$12,000</b><br>D: 12,000 − (400 × $2 = 800) = <b>$11,200</b><br>E: 11,200 ÷ 1,600 = <b>$7 per unit</b></div></div>
+<div class="card">
+<b>Step 1: Units</b>
+<p>Completed = 100 + 400 − 200 = <span class="t done">300 units</span></p>
+<p>Started and completed = 300 − 100 = <span class="t done">200 units</span></p>
+</div>
+<div class="card">
+<b>Step 2: Equivalent units</b>
+<p><span class="t dm">DM</span> = 0 + 200 + 200 = <b>400</b></p>
+<p class="cap">Finish Beg WIP: 100 × (1 − 100%) = 0</p>
+<div class="bar"><div style="width:50%;background:var(--done);color:#fff">200 started and completed</div><div style="width:50%;background:var(--wip);color:#fff">200 end WIP</div></div>
+<p><span class="t cc">CC</span> = 50 + 200 + 100 = <b>350</b></p>
+<p class="cap">Finish Beg WIP: 100 × (1 − 50%) = 50</p>
+<div class="bar"><div style="width:14.3%;background:var(--beg);color:#fff">50</div><div style="width:57.1%;background:var(--done);color:#fff">200 started and completed</div><div style="width:28.6%;background:var(--wip);color:#fff">100</div></div>
+<p class="cap">Yellow = finishing old units. Green = new units. Purple = ending units.</p>
+</div>
+<div class="card">
+<b>Step 3: Total cost (current only)</b>
+<p><span class="t dm">DM</span> = <b>$800</b> and <span class="t cc">CC</span> = <b>$700</b></p>
+</div>
+<div class="card">
+<b>Step 4: Cost per unit</b>
+<p><span class="t dm">DM</span> = $800 ÷ 400 = <b>$2</b></p>
+<p><span class="t cc">CC</span> = $700 ÷ 350 = <b>$2</b></p>
+<p>Full cost per unit = $2 + $2 = <b>$4</b></p>
+</div>
+<div class="card">
+<b>Step 5: Assign</b>
+<p>Cost to finish Beg WIP = (0 × $2) + (50 × $2) = <b>$100</b></p>
+<p><span class="t done">Completed</span> = $150 + $100 + (200 × $4) = $150 + $100 + $800 = <b>$1,050</b></p>
+<p><span class="t wip">End WIP</span> = (200 × $2) + (100 × $2) = $400 + $200 = <b>$600</b></p>
+</div>
+<div class="res">
+<div style="background:var(--donebg);color:var(--done)">Completed<span class="n">$1,050</span></div>
+<div style="background:var(--wipbg);color:var(--wip)">Ending WIP<span class="n">$600</span></div>
+</div>
+<div class="chk">Check: $1,050 + $600 = $1,650 = $150 + $800 + $700 ✓</div>
 
-<div class="card r"><h3>Abnormal spoilage cost &amp; End WIP cost</h3>
-<div class="f"><span class="chip r">Abnormal cost</span><span class="op">=</span><span class="chip b">EU (DM and CC)</span><span class="op">×</span><span class="chip o">Cost/unit</span></div>
-<div class="f"><span class="chip b">End WIP cost</span><span class="op">=</span><span class="chip b">EU in End WIP</span><span class="op">×</span><span class="chip o">Cost/unit</span></div>
-<div class="ex"><span class="tag">EXAMPLE</span>Abnormal: 100×$2 + 100×$3 = <b>$500</b><br>End WIP: 200×$2 + 100×$3 = <b>$700</b></div></div>
 
-<div class="card g"><h3>✅ Final check (always!)</h3>
-<div class="f"><span class="chip g">Total cost</span><span class="op">=</span><span class="chip g">Completed (incl. normal)</span><span class="op">+</span><span class="chip r">Abnormal</span><span class="op">+</span><span class="chip b">End WIP</span></div>
-<div class="ex"><span class="tag">EXAMPLE</span>12,000 + 500 + 700 = <b>$13,200 ✓</b> (matches Step 3)</div></div>
+<!-- ============ SPOILAGE ============ -->
+<div class="band sp"><h2>Part 3: Spoilage</h2><p>Bad units. Some are expected, the extra ones are not.</p></div>
+<div class="given">
+<div class="box"><span class="t nm">Normal</span><b>Expected</b>Its cost is <b>added to the good units</b>.</div>
+<div class="box"><span class="t ab">Abnormal</span><b>Extra, a mistake</b>Its cost is a <b>separate loss</b>.</div>
+</div>
+<div class="card">
+<div class="step"><div class="num sp-n">1</div><div><b class="ttl">Find normal and abnormal units</b>
+<div class="f"><span class="t nm">Normal</span> = Spoiled × normal %  <span class="cap">(told "40% of spoiled are normal")</span></div>
+<div class="f"><span class="t nm">Normal</span> = Good units × rate  <span class="cap">(told "rate is 10%")</span></div>
+<div class="f"><span class="t ab">Abnormal</span> = Spoiled − <span class="t nm">Normal</span>  <span class="cap">(never below 0)</span></div></div></div>
+</div>
+<div class="warn"><b>Trap:</b> if spoiled units are <b>less</b> than the normal limit, all of them are normal and abnormal = 0.</div>
+<div class="card"><b>What changes in the 5 steps?</b>
+<div class="f"><b>Units:</b> <span class="t done">Completed</span> (good + <span class="t nm">normal</span>) + <span class="t ab">Abnormal</span> + <span class="t wip">End WIP</span></div>
+<div class="f"><b>EU, WA:</b> <span class="t done">Completed</span> + <span class="t ab">Abnormal × 100%</span> + <span class="t wip">End WIP × %</span></div>
+<div class="f"><b>EU, FIFO:</b> <span class="t beg">Finish Beg WIP</span> + <span class="t done">Started and completed</span> + <span class="t ab">Abnormal × 100%</span> + <span class="t wip">End WIP × %</span></div>
+<div class="f"><b>Steps 3 and 4:</b> same as before.</div>
+<div class="f"><span class="t ab">Abnormal loss</span> = Abnormal × Full cost per unit</div>
+<div class="f"><span class="t done">Net completed</span> = Completed cost − <span class="t nm">Sales value of normal</span></div>
+<div class="f">Sales value = Normal units × sale price</div>
+<p class="cap"><b>Inspection at the end?</b> Spoiled units are 100% done, so they get 100% in DM and CC. In Process B, also in transferred-in.</p></div>
 
-<h2>5️⃣ Process B = same steps + 1 extra column</h2>
-<div class="tip">Process B gets units from A. Add a third column: <b>TIC = Transferred-In Cost</b> (the cost from A).</div>
-<div class="card p"><h3>What changes in B</h3>
-<div class="f"><span class="chip p">TIC cost / unit</span><span class="op">=</span><span class="chip g">Cost transferred in</span><span class="op">÷</span><span class="chip g">TIC EU</span></div>
-<div class="f"><span class="chip b">Units started in B</span><span class="op">=</span><span class="chip g">GOOD units from A</span></div>
-<div class="f"><span class="chip b">TIC from Beg WIP</span><span class="op">=</span><span class="chip o">0</span><span class="op">(already paid for)</span></div>
-<div class="f"><span class="chip b">TIC in End WIP</span><span class="op">=</span><span class="chip o">100%</span><span class="op">(always full)</span></div>
-<div class="ex"><span class="tag">EXAMPLE (Process B)</span>TIC: 11,200 ÷ 1,600 EU = <b>$7</b><br>DM $6,000 ÷ 1,500 = $4 · CC $3,400 ÷ 1,700 = $2<br>Total cost/unit = 4 + 2 + 7 = <b>$13</b><br>Completed: 1,000 + 2,000 + 600 + (900×$13 = 11,700) = $15,300<br>Net: 15,300 − (100×$3 = 300) = <b>$15,000</b> → ÷ 1,300 good = <b>$11.53</b><br>Abnormal: 100 × $13 = <b>$1,300</b><br>End WIP: 400×$2 + 600×$7 = <b>$5,000</b><br>Check: 15,300 + 1,300 + 5,000 = <b>$21,600 ✓</b></div></div>
+<h3>Spoilage example (WA)</h3>
+<div class="given">
+<div class="box"><span class="t beg">Beg WIP</span><b>100 units</b>DM $100, CC $50</div>
+<div class="box"><span class="t done">Started</span><b>400 units</b></div>
+<div class="box"><span class="t ab">Spoiled</span><b>50 units</b>40% normal, sells $1</div>
+<div class="box"><span class="t wip">End WIP</span><b>200 units</b>DM 100%, CC 50%</div>
+<div class="box"><span class="t cc">Current cost</span><b>DM $900</b>CC $750</div>
+</div>
+<div class="card"><b>Step 1: Spoilage and units</b>
+<p><span class="t nm">Normal</span> = 50 × 40% = <b>20</b> · <span class="t ab">Abnormal</span> = 50 − 20 = <b>30</b></p>
+<p>Good units = 100 + 400 − 50 − 200 = <b>250</b></p>
+<p><span class="t done">Completed</span> = 250 + 20 = <b>270 units</b></p></div>
+<div class="card"><b>Step 2: Equivalent units</b>
+<p><span class="t dm">DM</span> = 270 + 30 + 200 = <b>500</b></p>
+<div class="bar"><div style="width:54%;background:var(--done);color:#fff">270 completed</div><div style="width:6%;background:var(--ab);color:#fff">30</div><div style="width:40%;background:var(--wip);color:#fff">200 end WIP</div></div>
+<p><span class="t cc">CC</span> = 270 + 30 + 100 = <b>400</b></p>
+<div class="bar"><div style="width:67.5%;background:var(--done);color:#fff">270 completed</div><div style="width:7.5%;background:var(--ab);color:#fff">30</div><div style="width:25%;background:var(--wip);color:#fff">100</div></div>
+<p class="cap">Red = abnormal spoilage. It gets its own slice.</p></div>
+<div class="card"><b>Steps 3 and 4: Cost per unit (WA)</b>
+<p><span class="t dm">DM</span> = ($100 + $900) ÷ 500 = <b>$2</b> · <span class="t cc">CC</span> = ($50 + $750) ÷ 400 = <b>$2</b></p>
+<p>Full cost per unit = <b>$4</b></p></div>
+<div class="card"><b>Step 5: Assign</b>
+<p><span class="t done">Completed and normal</span> = 270 × $4 = <b>$1,080</b></p>
+<p><span class="t nm">Less sales value</span> = 20 × $1 = <b>$20</b> → <span class="t done">Net completed</span> = <b>$1,060</b></p>
+<p><span class="t ab">Abnormal loss</span> = (30 × $2) + (30 × $2) = <b>$120</b></p>
+<p><span class="t wip">End WIP</span> = (200 × $2) + (100 × $2) = <b>$600</b></p></div>
+<div class="res" style="grid-template-columns:1fr 1fr 1fr">
+<div style="background:var(--donebg);color:var(--done)">Net completed<span class="n">$1,060</span></div>
+<div style="background:var(--abbg);color:var(--ab)">Abnormal<span class="n">$120</span></div>
+<div style="background:var(--wipbg);color:var(--wip)">End WIP<span class="n">$600</span></div></div>
+<div class="chk">Check: $1,060 + $20 sales value + $120 + $600 = $1,800 = $150 + $1,650 ✓</div>
+<div class="card"><b>Units and price to send to the next process</b>
+<div class="f">Units transferred = <span class="t done">Completed</span> − <span class="t nm">Normal</span> = 270 − 20 = <b>250</b></div>
+<div class="f">Transfer price = <span class="t done">Net completed</span> ÷ Good units = $1,060 ÷ 250 = <b>$4.24</b></div></div>
 
-<h2>6️⃣ Exam tricks</h2>
-<div class="card o"><h3>Trick 1 – Find the missing DOC (Exercise 3)</h3>
-<div class="f"><span class="chip b">EU of DM</span><span class="op">=</span><span class="chip g">Completed units</span><span class="op">→</span><span class="chip o">End WIP has 0 DM</span></div>
-<div class="ex">DM added at 40%. End WIP has no DM → it has NOT reached 40% yet → pick a number <b>below 40%</b> → answer <b>30%</b> (d).</div></div>
+<!-- ============ REWORK ============ -->
+<div class="band rw"><h2>Part 4: Rework</h2><p>Bad units that are repaired and become good.</p></div>
+<div class="given">
+<div class="box"><span class="t nm">Normal rework</span><b>Expected repairs</b>Cost is <b>added</b> to completed units.</div>
+<div class="box"><span class="t ab">Abnormal rework</span><b>Extra repairs</b>Cost is a <b>separate loss</b>.</div>
+</div>
+<div class="card">
+<div class="step"><div class="num rw-n">1</div><div><b class="ttl">Units</b>
+<div class="f"><span class="t nm">Normal</span> = Reworked × normal %</div>
+<div class="f"><span class="t ab">Abnormal</span> = Reworked − <span class="t nm">Normal</span></div></div></div></div>
+<div class="card">
+<div class="step"><div class="num rw-n">2</div><div><b class="ttl">Cost</b>
+<div class="f"><span class="t rw">Normal rework cost</span> = Normal units × repair cost per unit  → <b>ADD</b> to net completed</div>
+<div class="f"><span class="t ab">Abnormal rework loss</span> = Abnormal units × repair cost per unit</div></div></div></div>
+<div class="warn"><b>Remember:</b> rework units are <b>not</b> removed from the unit count. They are repaired and counted as good units.</div>
 
-<div class="card o"><h3>Trick 2 – Weighted Average: find current cost (Exercise 4)</h3>
-<div class="f"><span class="chip g">Total cost</span><span class="op">=</span><span class="chip b">EU</span><span class="op">×</span><span class="chip o">Cost/unit</span></div>
-<div class="f"><span class="chip g">Current cost</span><span class="op">=</span><span class="chip g">Total cost</span><span class="op">−</span><span class="chip g">Beg WIP cost</span></div>
-<div class="f"><span class="chip g">Beg WIP cost</span><span class="op">=</span><span class="chip b">Beg units</span><span class="op">×</span><span class="chip o">DOC</span><span class="op">×</span><span class="chip o">Old cost/unit</span></div>
-<div class="ex"><span class="tag">EXAMPLE</span>DM: 1,200 × $6 = 7,200 − (400×0%×$3 = 0) = <b>$7,200</b><br>CC: 1,000 × $4 = 4,000 − (400×¼×$5 = 500) = <b>$3,500</b><br>Answer: <b>C (7,200 and 3,500)</b></div></div>
+<h3>Rework example (same exercise)</h3>
+<div class="given"><div class="box"><span class="t rw">Reworked</span><b>100 units</b>30% normal, repair $0.40/unit</div></div>
+<div class="card">
+<p><span class="t nm">Normal</span> = 100 × 30% = <b>30 units</b> → 30 × $0.40 = <b>$12</b> (add)</p>
+<p><span class="t ab">Abnormal</span> = 100 − 30 = <b>70 units</b> → 70 × $0.40 = <b>$28</b> (loss)</p>
+<p><span class="t done">Net completed</span> = $1,060 + $12 = <b>$1,072</b></p>
+<p>Transfer price = $1,072 ÷ 250 = <b>$4.29</b></p></div>
+<div class="chk">Check: $1,072 + $20 + $120 + $600 + $28 = $1,840 = $1,800 + $40 repair ✓</div>
 
-<div class="tip">Source: Marzouk Cost Accounting Part 1 (Process Costing With Spoilage).</div>
-</body></html>
+<div class="card"><b>All final formulas together</b>
+<div class="f"><span class="t done">Net completed</span> = Completed cost − <span class="t nm">Sales value of normal spoilage</span> + <span class="t rw">Normal rework cost</span></div>
+<div class="f">Units transferred = <span class="t done">Completed</span> − <span class="t nm">Normal spoilage</span></div>
+<div class="f">Transfer price = <span class="t done">Net completed</span> ÷ Good units</div>
+<div class="f"><span class="t ab">Abnormal losses</span> = Abnormal spoilage cost + Abnormal rework cost</div></div>
+
+<!-- ============ VS ============ -->
+<div class="band" style="background:#475569"><h2>WA vs FIFO</h2></div>
+<div class="vs">
+<div class="a"><h3 style="color:var(--wa)">Weighted Average</h3>
+<ul><li>Beg WIP cost is <b>added in</b></li><li>EU = Completed + End WIP × %</li><li>No (1 − % done) part</li><li>Cost per unit = (Beg + Current) ÷ EU</li></ul></div>
+<div class="b"><h3 style="color:var(--fifo)">FIFO</h3>
+<ul><li>Beg WIP cost is <b>kept separate</b></li><li>EU = Finish Beg + Started and completed + End WIP × %</li><li>Has a (1 − % done) part</li><li>Cost per unit = Current ÷ EU</li></ul></div>
+</div>
+</main>
+</body>
+</html>
