@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Process Costing: WA, FIFO, Spoilage and Rework, Made Visual</title>
+<title>Cost Accounting: WA, FIFO, Spoilage, Rework, Operations and Joint Costing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--text:#1d2433;--muted:#5a6479;--line:#dde2ee;
 --dm:#1d4ed8;--dmbg:#dbe7ff;--cc:#c2410c;--ccbg:#ffe6d3;--done:#15803d;--donebg:#d9f5e3;
---wip:#6d28d9;--wipbg:#e9defd;--beg:#92400e;--begbg:#fdf0b8;--wa:#1d4ed8;--fifo:#0f766e;--nm:#0e7490;--nmbg:#d3f1f8;--ab:#b91c1c;--abbg:#fde0e0;--rw:#be185d;--rwbg:#fde2ef;color-scheme:light}
+--wip:#6d28d9;--wipbg:#e9defd;--beg:#92400e;--begbg:#fdf0b8;--wa:#1d4ed8;--fifo:#0f766e;--nm:#0e7490;--nmbg:#d3f1f8;--ab:#b91c1c;--abbg:#fde0e0;--rw:#be185d;--rwbg:#fde2ef;--jc:#b45309;--jcbg:#fde8c8;--sc:#0369a1;--scbg:#d6ecfb;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141d;--card:#1a2030;--text:#eef1f8;--muted:#a1abc0;--line:#2d3550;
 --dm:#8db4ff;--dmbg:#1e3a8a66;--cc:#ffab7a;--ccbg:#9a341266;--done:#6ee79a;--donebg:#15803d55;
---wip:#c4a8ff;--wipbg:#6d28d966;--beg:#fcd34d;--begbg:#a1620755;--wa:#8db4ff;--fifo:#5eead4;--nm:#67e8f9;--nmbg:#0e749066;--ab:#ff8a8a;--abbg:#b91c1c66;--rw:#f9a8d4;--rwbg:#be185d66;color-scheme:dark}}
+--wip:#c4a8ff;--wipbg:#6d28d966;--beg:#fcd34d;--begbg:#a1620755;--wa:#8db4ff;--fifo:#5eead4;--nm:#67e8f9;--nmbg:#0e749066;--ab:#ff8a8a;--abbg:#b91c1c66;--rw:#f9a8d4;--rwbg:#be185d66;--jc:#fbbf24;--jcbg:#b4530966;--sc:#7dd3fc;--scbg:#0369a166;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#10141d;--card:#1a2030;--text:#eef1f8;--muted:#a1abc0;--line:#2d3550;
 --dm:#8db4ff;--dmbg:#1e3a8a66;--cc:#ffab7a;--ccbg:#9a341266;--done:#6ee79a;--donebg:#15803d55;
---wip:#c4a8ff;--wipbg:#6d28d966;--beg:#fcd34d;--begbg:#a1620755;--wa:#8db4ff;--fifo:#5eead4;--nm:#67e8f9;--nmbg:#0e749066;--ab:#ff8a8a;--abbg:#b91c1c66;--rw:#f9a8d4;--rwbg:#be185d66;color-scheme:dark}
+--wip:#c4a8ff;--wipbg:#6d28d966;--beg:#fcd34d;--begbg:#a1620755;--wa:#8db4ff;--fifo:#5eead4;--nm:#67e8f9;--nmbg:#0e749066;--ab:#ff8a8a;--abbg:#b91c1c66;--rw:#f9a8d4;--rwbg:#be185d66;--jc:#fbbf24;--jcbg:#b4530966;--sc:#7dd3fc;--scbg:#0369a166;color-scheme:dark}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*:before,*:after{box-sizing:inherit}
@@ -32,11 +32,11 @@ p{margin:6px 0}
 .legend{display:flex;flex-wrap:wrap;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
 .band{border-radius:18px;padding:16px 18px;margin:34px 0 14px;color:#fff}
 .band.sp{background:#b91c1c}.band.rw{background:#be185d}.band.wa{background:#1d4ed8}.band.fifo{background:#0f766e}
-.band p{margin:2px 0 0;opacity:.95}
+.band.op{background:#4338ca}.band.jt{background:#b45309}.band p{margin:2px 0 0;opacity:.95}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
 .step{display:flex;gap:12px;align-items:flex-start}
 .num{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff}
-.sp-n{background:#b91c1c}.rw-n{background:#be185d}.wa-n{background:#1d4ed8}.fifo-n{background:#0f766e}
+.op-n{background:#4338ca}.jt-n{background:#b45309}.jc{background:var(--jcbg);color:var(--jc)}.sc{background:var(--scbg);color:var(--sc)}.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.sp-n{background:#b91c1c}.rw-n{background:#be185d}.wa-n{background:#1d4ed8}.fifo-n{background:#0f766e}
 .step b.ttl{display:block;margin-bottom:4px}
 .f{background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;font-size:.95rem;overflow-x:auto}
 .warn{border-left:5px solid var(--beg);background:var(--begbg);border-radius:10px;padding:10px 12px;margin:10px 0}
@@ -60,11 +60,11 @@ p{margin:6px 0}
 </head>
 <body>
 <main>
-<h1>Process Costing, Made Visual</h1>
-<p class="sub">Weighted Average (WA), FIFO, Spoilage and Rework. Every color means one thing, so you can follow it at a glance.</p>
+<h1>Cost Accounting, Made Visual</h1>
+<p class="sub">Weighted Average, FIFO, Spoilage, Rework, Operations and Joint Costing. Every color means one thing, so you can follow it at a glance.</p>
 
 <div class="legend">
-<span class="t dm">DM = materials</span><span class="t cc">CC = conversion</span><span class="t beg">Beginning WIP</span><span class="t done">Completed units</span><span class="t wip">Ending WIP</span><span class="t nm">Normal spoilage</span><span class="t ab">Abnormal spoilage</span><span class="t rw">Rework</span>
+<span class="t dm">DM = materials</span><span class="t cc">CC = conversion</span><span class="t beg">Beginning WIP</span><span class="t done">Completed units</span><span class="t wip">Ending WIP</span><span class="t nm">Normal spoilage</span><span class="t ab">Abnormal spoilage</span><span class="t rw">Rework</span><span class="t jc">Joint cost</span><span class="t sc">Separable cost</span>
 </div>
 
 <div class="card">
@@ -291,6 +291,83 @@ p{margin:6px 0}
 <div class="b"><h3 style="color:var(--fifo)">FIFO</h3>
 <ul><li>Beg WIP cost is <b>kept separate</b></li><li>EU = Finish Beg + Started and completed + End WIP × %</li><li>Has a (1 − % done) part</li><li>Cost per unit = Current ÷ EU</li></ul></div>
 </div>
+<!-- ============ OPERATIONS ============ -->
+<div class="band op"><h2>Part 5: Operations (Hybrid) Costing</h2><p>Similar products, not identical. Made in batches, one after the other.</p></div>
+<div class="given">
+<div class="box"><b>Job costing</b>Distinct units<br>(machines, houses)</div>
+<div class="box"><b>Process costing</b>Identical masses<br>(food, chemicals)</div>
+<div class="box" style="border:2px solid #4338ca"><b>Operations costing</b>Similar, not identical<br>(clothes, laptops). A mix of both.</div>
+</div>
+<div class="card"><b>Rules of operations costing</b>
+<div class="f">All products need the <b>same <span class="t dm">DM</span></b> → <b>one</b> <span class="t dm">DM/u</span> for everyone</div><div class="f">Each product has its <b>own <span class="t cc">CC</span></b> → a <span class="t cc">CC/u</span> for <b>each product</b> (X1, X2, X3)</div><div class="f">Batches run in order: X1, then X2, then X3</div><div class="f"><span class="t beg">Beg WIP</span> is from the <b>first batch (X1)</b>. <span class="t wip">End WIP</span> is from the <b>last batch (X3)</b>.</div><p class="cap">Same 5 steps as FIFO, with small changes. The PDF gives steps 1 to 4. Step 5 is the usual FIFO step 5.</p></div>
+<div class="card"><div class="step"><div class="num op-n">1</div><div><b class="ttl">Units report (for each operation)</b><div class="f">Total inputs = <span class="t beg">Beg WIP</span> (X1) + Started X1 + Started X2 + Started X3</div><div class="f"><span class="t done">Completed</span> X1 = <span class="t beg">Beg WIP</span> + Started X1</div><div class="f"><span class="t done">Completed</span> X2 = Started X2</div><div class="f"><span class="t done">Completed</span> X3 = Started X3 − <span class="t wip">End WIP</span></div><div class="f">Next operation: Started units of each product = Completed units of that same product in the operation before.</div><div class="f">Check: Total inputs = Total completed + End WIP</div></div></div></div>
+<div class="card"><div class="step"><div class="num op-n">2</div><div><b class="ttl">Equivalent units</b><div class="f"><span class="t dm">DM</span> EU (one for all) = <span class="t beg">Beg WIP</span> × (1 − DM %) + Started and completed (X1 + X2 + X3) + <span class="t wip">End WIP</span> × DM %</div><div class="f">Started and completed X1 = <span class="t done">Completed</span> X1 − <span class="t beg">Beg WIP</span></div><div class="f"><span class="t cc">CC</span> EU of X1 = <span class="t beg">Beg WIP</span> × (1 − CC %) + Started and completed X1</div><div class="f"><span class="t cc">CC</span> EU of X2 = Started and completed X2</div><div class="f"><span class="t cc">CC</span> EU of X3 = Started and completed X3 + <span class="t wip">End WIP</span> × CC %</div><div class="f">DM is only in the first operation (if added at the start). Later operations have CC only.</div></div></div></div>
+<div class="card"><div class="step"><div class="num op-n">3</div><div><b class="ttl">DM per unit and CC per unit</b><div class="f"><span class="t dm">DM/u</span> = Total DM cost ÷ DM EU <span class="cap">(one number for all products)</span></div><div class="f"><span class="t cc">CC/u</span> of X1 = X1 CC cost ÷ X1 CC EU</div><div class="f"><span class="t cc">CC/u</span> of X2 = X2 CC cost ÷ X2 CC EU</div><div class="f"><span class="t cc">CC/u</span> of X3 = X3 CC cost ÷ X3 CC EU</div></div></div></div>
+<div class="card"><div class="step"><div class="num op-n">4</div><div><b class="ttl">Total cost per unit of each product</b><div class="f">Product cost/u = <span class="t dm">DM/u</span> + <span class="t cc">CC/u</span> of that product</div><div class="f">With 2 operations: Product cost/u = <span class="t dm">DM/u</span> + <span class="t cc">CC/u</span> (A) + <span class="t cc">CC/u</span> (B)</div></div></div></div>
+<div class="card"><div class="step"><div class="num op-n">5</div><div><b class="ttl">Assign the cost (same as FIFO)</b><div class="f">Each product uses <b>its own</b> cost per unit.</div><div class="f"><span class="t done">Completed X1</span> = Beg WIP cost + Cost to finish + Started and completed X1 × X1 cost/u</div><div class="f"><span class="t done">Completed X2</span> = X2 units × X2 cost/u</div><div class="f"><span class="t wip">End WIP (X3)</span> = (End WIP × DM % × <span class="t dm">DM/u</span>) + (End WIP × CC % × X3 <span class="t cc">CC/u</span>)</div></div></div></div>
+<h3>Tiny example</h3>
+<div class="given">
+<div class="box"><span class="t beg">Beg WIP</span><b>X1: 10 units</b>CC 50% done</div>
+<div class="box"><b>Started</b>X1 20, X2 30, X3 40</div>
+<div class="box"><span class="t wip">End WIP</span><b>X3: 10 units</b>DM 100%, CC 50%</div>
+<div class="box"><b>Costs</b>DM $180<br>CC: X1 $50, X2 $90, X3 $175</div>
+</div>
+<div class="card"><p>Completed: X1 = 10 + 20 = 30 · X2 = 30 · X3 = 40 − 10 = 30</p>
+<p><span class="t dm">DM</span> EU = 0 + (20 + 30 + 30) + 10 = <b>90</b> → <span class="t dm">DM/u</span> = 180 ÷ 90 = <b>$2</b></p>
+<p><span class="t cc">CC</span> EU: X1 = (10 × 50%) + 20 = <b>25</b> · X2 = <b>30</b> · X3 = 30 + (10 × 50%) = <b>35</b></p>
+<p><span class="t cc">CC/u</span>: X1 = 50 ÷ 25 = <b>$2</b> · X2 = 90 ÷ 30 = <b>$3</b> · X3 = 175 ÷ 35 = <b>$5</b></p></div>
+<div class="res" style="grid-template-columns:1fr 1fr 1fr">
+<div style="background:var(--donebg);color:var(--done)">X1 cost/u<span class="n">$4</span></div>
+<div style="background:var(--donebg);color:var(--done)">X2 cost/u<span class="n">$5</span></div>
+<div style="background:var(--donebg);color:var(--done)">X3 cost/u<span class="n">$7</span></div></div>
+<div class="chk">Each product = $2 (DM) + its own CC/u</div>
+<!-- ============ JOINT ============ -->
+<div class="band jt"><h2>Part 6: Joint Costing</h2><p>One input makes several products at the same time.</p></div>
+<div class="flow"><span class="t jc">Joint input</span> → <span class="t jc">Common process (joint cost)</span> → <span class="t wip">Split-off point</span> → <span class="t sc">Separate processing (separable cost)</span> → <span class="t done">Final sale</span></div>
+<div class="given">
+<div class="box"><span class="t jc">Joint cost</span><b>Before split-off</b>Cost of the process that makes many products.</div>
+<div class="box"><span class="t wip">Split-off point</span><b>Products separate</b>They become identifiable here.</div>
+<div class="box"><span class="t sc">Separable cost</span><b>After split-off</b>Can be given to a specific product.</div>
+<div class="box"><b>Byproduct</b>Low sales value.</div>
+<div class="box"><b>Main product</b>Only 1 product with high value.</div>
+<div class="box"><b>Joint products</b>2 or more with high value.</div>
+</div>
+<div class="warn"><b>Which method?</b> Told weight, quantity or volume → <b>Physical</b>. Selling price at split-off given → <b>Sales value</b>. Products are processed further after split-off → <b>NRV</b>.</div>
+<h3 style="color:var(--jc)">Method 1: Physical measure (units, weight, volume)</h3>
+<div class="card"><div class="step"><div class="num jt-n">1</div><div><b class="ttl">Share of each product</b><div class="f">Share = Product units (or weight, volume) ÷ Total units of all products</div></div></div></div>
+<div class="card"><div class="step"><div class="num jt-n">2</div><div><b class="ttl">Allocate the joint cost</b><div class="f">Allocated <span class="t jc">Joint cost</span> = <span class="t jc">Joint cost</span> × Share</div></div></div></div>
+<div class="card"><div class="step"><div class="num jt-n">3</div><div><b class="ttl">Cost per unit</b><div class="f">Cost/u = Allocated <span class="t jc">Joint cost</span> ÷ Units produced</div></div></div></div>
+<div class="card"><div class="step"><div class="num jt-n">4</div><div><b class="ttl">Ending inventory</b><div class="f">End units = Beg inventory + Production − Sold units</div><div class="f">End inventory value = End units × Cost/u</div></div></div></div>
+<div class="card"><div class="step"><div class="num jt-n">5</div><div><b class="ttl">Income statement</b><div class="f">Revenue = Sold units × Selling price</div><div class="f">COGS = Sold units × Cost/u</div><div class="f">Gross profit = Revenue − COGS</div></div></div></div>
+<h3 style="color:var(--jc)">Method 2: Sales value at split-off</h3>
+<div class="card"><div class="step"><div class="num jt-n">1</div><div><b class="ttl">Share of each product</b><div class="f">Sales value = Units <b>produced</b> × Selling price at split-off <span class="cap">(all production, not only what was sold)</span></div><div class="f">Share = Product sales value ÷ Total sales value</div></div></div></div>
+<div class="card"><div class="step"><div class="num jt-n">2</div><div><b class="ttl">Allocate the joint cost</b><div class="f">Allocated <span class="t jc">Joint cost</span> = <span class="t jc">Joint cost</span> × Share</div></div></div></div>
+<div class="card"><div class="step"><div class="num jt-n">3</div><div><b class="ttl">Cost per unit</b><div class="f">Cost/u = Allocated <span class="t jc">Joint cost</span> ÷ Units produced</div></div></div></div>
+<div class="card"><div class="step"><div class="num jt-n">4</div><div><b class="ttl">Ending inventory</b><div class="f">End units = Beg inventory + Production − Sold units</div><div class="f">End inventory value = End units × Cost/u</div></div></div></div>
+<div class="card"><div class="step"><div class="num jt-n">5</div><div><b class="ttl">Income statement</b><div class="f">Revenue = Sold units × Selling price</div><div class="f">COGS = Sold units × Cost/u</div><div class="f">Gross profit = Revenue − COGS</div></div></div></div>
+<h3 style="color:var(--jc)">Method 3: Net realizable value (NRV)</h3>
+<div class="chk">NRV = Final sales value of total production − Separable cost</div>
+<div class="card"><div class="step"><div class="num jt-n">1</div><div><b class="ttl">Share of each product</b><div class="f">Final sales value = Final units produced × Final price</div><div class="f">NRV = Final sales value − <span class="t sc">Separable cost</span></div><div class="f">Share = Product NRV ÷ Total NRV</div></div></div></div>
+<div class="card"><div class="step"><div class="num jt-n">2</div><div><b class="ttl">Allocate the joint cost</b><div class="f">Allocated <span class="t jc">Joint cost</span> = <span class="t jc">Joint cost</span> × Share</div></div></div></div>
+<div class="card"><div class="step"><div class="num jt-n">3</div><div><b class="ttl">Cost per unit</b><div class="f">Cost/u = (Allocated <span class="t jc">Joint cost</span> + <span class="t sc">Separable cost</span>) ÷ Final units produced</div></div></div></div>
+<div class="card"><div class="step"><div class="num jt-n">4</div><div><b class="ttl">Ending inventory</b><div class="f">End units = Beg inventory + Production − Sold units</div><div class="f">End inventory value = End units × Cost/u</div></div></div></div>
+<div class="card"><div class="step"><div class="num jt-n">5</div><div><b class="ttl">Income statement</b><div class="f">Revenue = Sold units × Selling price</div><div class="f">COGS = Sold units × Cost/u</div><div class="f">Gross profit = Revenue − COGS</div></div></div></div>
+<h3>Tiny example (joint cost $100)</h3>
+<div class="given">
+<div class="box"><b>Product A</b>20 units, $3 at split-off</div>
+<div class="box"><b>Product B</b>80 units, $0.50 at split-off</div>
+</div>
+<div class="card"><p><b>Physical:</b> A = 20 ÷ 100 = 20% → <b>$20</b> · B = 80% → <b>$80</b> · cost/u = $1 for both</p>
+<p><b>Sales value:</b> A = 20 × $3 = $60 · B = 80 × $0.50 = $40 → A 60% = <b>$60</b>, B 40% = <b>$40</b> → cost/u A $3, B $0.50</p></div>
+<div class="given">
+<div class="box"><b>NRV case: A</b>20 units, final value $80, separable $20</div>
+<div class="box"><b>NRV case: B</b>40 units, final value $50, separable $10</div>
+</div>
+<div class="card"><p>NRV: A = 80 − 20 = <b>60</b> · B = 50 − 10 = <b>40</b> · total 100 → shares 60% and 40%</p>
+<p>Allocated: A = <b>$60</b> · B = <b>$40</b></p>
+<p>Cost/u: A = (60 + 20) ÷ 20 = <b>$4</b> · B = (40 + 10) ÷ 40 = <b>$1.25</b></p>
+<p>If A sold 15 units: End units = 20 − 15 = 5 → value = 5 × $4 = <b>$20</b></p></div>
+<div class="chk">Allocated joint costs always add up to the joint cost: $60 + $40 = $100</div>
 </main>
 </body>
 </html>
