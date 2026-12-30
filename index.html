@@ -110,48 +110,6 @@ p{margin:6px 0}
 <div class="chk">Check: Completed cost + End WIP cost = Beg WIP cost + Current cost</div>
 <div class="warn"><b>Remember:</b> in WA, the Beg WIP cost is <b>added in</b> to the cost per unit.</div>
 
-<h3>WA example</h3>
-<div class="given">
-<div class="box"><span class="t beg">Beg WIP</span><b>100 units</b>DM $100, CC $50</div>
-<div class="box"><span class="t done">Started</span><b>400 units</b></div>
-<div class="box"><span class="t wip">End WIP</span><b>200 units</b>DM 100%, CC 50%</div>
-<div class="box"><span class="t cc">Current cost</span><b>DM $900</b>CC $750</div>
-</div>
-
-<div class="card">
-<b>Step 1: Units</b>
-<p>Completed = 100 + 400 − 200 = <span class="t done">300 units</span></p>
-</div>
-<div class="card">
-<b>Step 2: Equivalent units</b>
-<p><span class="t dm">DM</span> = 300 + (200 × 100%) = <b>500</b></p>
-<div class="bar"><div style="width:60%;background:var(--done);color:#fff">300 completed</div><div style="width:40%;background:var(--wip);color:#fff">200 end WIP</div></div>
-<p><span class="t cc">CC</span> = 300 + (200 × 50%) = <b>400</b></p>
-<div class="bar"><div style="width:75%;background:var(--done);color:#fff">300 completed</div><div style="width:25%;background:var(--wip);color:#fff">100</div></div>
-<p class="cap">Purple is smaller for CC because ending WIP is only half done.</p>
-</div>
-<div class="card">
-<b>Step 3: Total cost</b>
-<p><span class="t dm">DM</span> = $100 + $900 = <b>$1,000</b></p>
-<p><span class="t cc">CC</span> = $50 + $750 = <b>$800</b></p>
-</div>
-<div class="card">
-<b>Step 4: Cost per unit</b>
-<p><span class="t dm">DM</span> = $1,000 ÷ 500 = <b>$2</b></p>
-<p><span class="t cc">CC</span> = $800 ÷ 400 = <b>$2</b></p>
-<p>Full cost per unit = $2 + $2 = <b>$4</b></p>
-</div>
-<div class="card">
-<b>Step 5: Assign</b>
-<p><span class="t done">Completed</span> = 300 × $4 = <b>$1,200</b></p>
-<p><span class="t wip">End WIP</span> = (200 × $2) + (100 × $2) = $400 + $200 = <b>$600</b></p>
-</div>
-<div class="res">
-<div style="background:var(--donebg);color:var(--done)">Completed<span class="n">$1,200</span></div>
-<div style="background:var(--wipbg);color:var(--wip)">Ending WIP<span class="n">$600</span></div>
-</div>
-<div class="chk">Check: $1,200 + $600 = $1,800 = $150 + $1,650 ✓</div>
-
 <!-- ============ FIFO ============ -->
 <div class="band fifo"><h2>Part 2: FIFO</h2><p>Keeps old cost separate. Only counts new work.</p></div>
 
@@ -182,52 +140,6 @@ p{margin:6px 0}
 </div>
 <div class="chk">Check: Completed cost + End WIP cost = Beg WIP cost + Current cost</div>
 <div class="warn"><b>Remember:</b> in FIFO, the Beg WIP cost is <b>kept separate</b> and goes straight to completed units.</div>
-
-<h3>FIFO example</h3>
-<div class="given">
-<div class="box"><span class="t beg">Beg WIP</span><b>100 units</b>DM 100%, CC 50%<br>Cost: DM $100, CC $50</div>
-<div class="box"><span class="t done">Started</span><b>400 units</b></div>
-<div class="box"><span class="t wip">End WIP</span><b>200 units</b>DM 100%, CC 50%</div>
-<div class="box"><span class="t cc">Current cost</span><b>DM $800</b>CC $700</div>
-</div>
-
-<div class="card">
-<b>Step 1: Units</b>
-<p>Completed = 100 + 400 − 200 = <span class="t done">300 units</span></p>
-<p>Started and completed = 300 − 100 = <span class="t done">200 units</span></p>
-</div>
-<div class="card">
-<b>Step 2: Equivalent units</b>
-<p><span class="t dm">DM</span> = 0 + 200 + 200 = <b>400</b></p>
-<p class="cap">Finish Beg WIP: 100 × (1 − 100%) = 0</p>
-<div class="bar"><div style="width:50%;background:var(--done);color:#fff">200 started and completed</div><div style="width:50%;background:var(--wip);color:#fff">200 end WIP</div></div>
-<p><span class="t cc">CC</span> = 50 + 200 + 100 = <b>350</b></p>
-<p class="cap">Finish Beg WIP: 100 × (1 − 50%) = 50</p>
-<div class="bar"><div style="width:14.3%;background:var(--beg);color:#fff">50</div><div style="width:57.1%;background:var(--done);color:#fff">200 started and completed</div><div style="width:28.6%;background:var(--wip);color:#fff">100</div></div>
-<p class="cap">Yellow = finishing old units. Green = new units. Purple = ending units.</p>
-</div>
-<div class="card">
-<b>Step 3: Total cost (current only)</b>
-<p><span class="t dm">DM</span> = <b>$800</b> and <span class="t cc">CC</span> = <b>$700</b></p>
-</div>
-<div class="card">
-<b>Step 4: Cost per unit</b>
-<p><span class="t dm">DM</span> = $800 ÷ 400 = <b>$2</b></p>
-<p><span class="t cc">CC</span> = $700 ÷ 350 = <b>$2</b></p>
-<p>Full cost per unit = $2 + $2 = <b>$4</b></p>
-</div>
-<div class="card">
-<b>Step 5: Assign</b>
-<p>Cost to finish Beg WIP = (0 × $2) + (50 × $2) = <b>$100</b></p>
-<p><span class="t done">Completed</span> = $150 + $100 + (200 × $4) = $150 + $100 + $800 = <b>$1,050</b></p>
-<p><span class="t wip">End WIP</span> = (200 × $2) + (100 × $2) = $400 + $200 = <b>$600</b></p>
-</div>
-<div class="res">
-<div style="background:var(--donebg);color:var(--done)">Completed<span class="n">$1,050</span></div>
-<div style="background:var(--wipbg);color:var(--wip)">Ending WIP<span class="n">$600</span></div>
-</div>
-<div class="chk">Check: $1,050 + $600 = $1,650 = $150 + $800 + $700 ✓</div>
-
 
 <!-- ============ SPOILAGE ============ -->
 <div class="band sp"><h2>Part 3: Spoilage</h2><p>Bad units. Some are expected, the extra ones are not.</p></div>
@@ -283,44 +195,13 @@ p{margin:6px 0}
 <div class="card"><div class="step"><div class="num fifo-n">5</div><div><b class="ttl">Assign the cost</b><div class="f">Cost to finish Beg WIP = (Beg WIP × (1 − DM %) × <span class="t dm">DM/u</span>) + (Beg WIP × (1 − CC %) × <span class="t cc">CC/u</span>)</div><div class="f"><span class="t done">Completed and normal cost</span> = <span class="t beg">Beg WIP</span> cost + Cost to finish + (Started and completed × Full cost per unit)</div><div class="f"><span class="t nm">Normal</span> sales value = Normal spoiled units × sale price</div><div class="f"><span class="t rw">Normal rework cost</span> = Normal reworked units × repair cost per unit</div><div class="f"><span class="t done">Net completed cost</span> = Completed and normal cost − Sales value + Normal rework cost</div><div class="f"><span class="t ab">Abnormal spoilage loss</span> = (Abnormal × <span class="t dm">DM/u</span>) + (Abnormal × <span class="t cc">CC/u</span>)</div><div class="f"><span class="t ab">Abnormal rework loss</span> = Abnormal reworked units × repair cost per unit</div><div class="f"><span class="t wip">End WIP cost</span> = (End WIP × DM % × <span class="t dm">DM/u</span>) + (End WIP × CC % × <span class="t cc">CC/u</span>)</div><div class="f">Units transferred = <span class="t done">Completed</span> − <span class="t nm">Normal</span> = Good units</div><div class="f">Transfer price = <span class="t done">Net completed cost</span> ÷ Good units</div></div></div></div>
 <div class="chk">Check: Net completed + Sales value + Abnormal spoilage + End WIP + Abnormal rework loss = Beg WIP cost + Current cost + All rework cost (normal + abnormal)</div>
 
-<!-- ============ VS ============ -->
-<div class="band" style="background:#475569"><h2>WA vs FIFO</h2></div>
-<div class="vs">
-<div class="a"><h3 style="color:var(--wa)">Weighted Average</h3>
-<ul><li>Beg WIP cost is <b>added in</b></li><li>EU = Completed + End WIP × %</li><li>No (1 − % done) part</li><li>Cost per unit = (Beg + Current) ÷ EU</li></ul></div>
-<div class="b"><h3 style="color:var(--fifo)">FIFO</h3>
-<ul><li>Beg WIP cost is <b>kept separate</b></li><li>EU = Finish Beg + Started and completed + End WIP × %</li><li>Has a (1 − % done) part</li><li>Cost per unit = Current ÷ EU</li></ul></div>
-</div>
 <!-- ============ OPERATIONS ============ -->
 <div class="band op"><h2>Part 5: Operations (Hybrid) Costing</h2><p>Similar products, not identical. Made in batches, one after the other.</p></div>
-<div class="given">
-<div class="box"><b>Job costing</b>Distinct units<br>(machines, houses)</div>
-<div class="box"><b>Process costing</b>Identical masses<br>(food, chemicals)</div>
-<div class="box" style="border:2px solid #4338ca"><b>Operations costing</b>Similar, not identical<br>(clothes, laptops). A mix of both.</div>
-</div>
-<div class="card"><b>Rules of operations costing</b>
-<div class="f">All products need the <b>same <span class="t dm">DM</span></b> → <b>one</b> <span class="t dm">DM/u</span> for everyone</div><div class="f">Each product has its <b>own <span class="t cc">CC</span></b> → a <span class="t cc">CC/u</span> for <b>each product</b> (X1, X2, X3)</div><div class="f">Batches run in order: X1, then X2, then X3</div><div class="f"><span class="t beg">Beg WIP</span> is from the <b>first batch (X1)</b>. <span class="t wip">End WIP</span> is from the <b>last batch (X3)</b>.</div><p class="cap">Same 5 steps as FIFO, with small changes. The PDF gives steps 1 to 4. Step 5 is the usual FIFO step 5.</p></div>
 <div class="card"><div class="step"><div class="num op-n">1</div><div><b class="ttl">Units report (for each operation)</b><div class="f">Total inputs = <span class="t beg">Beg WIP</span> (X1) + Started X1 + Started X2 + Started X3</div><div class="f"><span class="t done">Completed</span> X1 = <span class="t beg">Beg WIP</span> + Started X1</div><div class="f"><span class="t done">Completed</span> X2 = Started X2</div><div class="f"><span class="t done">Completed</span> X3 = Started X3 − <span class="t wip">End WIP</span></div><div class="f">Next operation: Started units of each product = Completed units of that same product in the operation before.</div><div class="f">Check: Total inputs = Total completed + End WIP</div></div></div></div>
-<div class="card"><div class="step"><div class="num op-n">2</div><div><b class="ttl">Equivalent units</b><div class="f"><span class="t dm">DM</span> EU (one for all) = <span class="t beg">Beg WIP</span> × (1 − DM %) + Started and completed (X1 + X2 + X3) + <span class="t wip">End WIP</span> × DM %</div><div class="f">Started and completed X1 = <span class="t done">Completed</span> X1 − <span class="t beg">Beg WIP</span></div><div class="f"><span class="t cc">CC</span> EU of X1 = <span class="t beg">Beg WIP</span> × (1 − CC %) + Started and completed X1</div><div class="f"><span class="t cc">CC</span> EU of X2 = Started and completed X2</div><div class="f"><span class="t cc">CC</span> EU of X3 = Started and completed X3 + <span class="t wip">End WIP</span> × CC %</div><div class="f">DM is only in the first operation (if added at the start). Later operations have CC only.</div></div></div></div>
+<div class="card"><div class="step"><div class="num op-n">2</div><div><b class="ttl">Equivalent units</b><div class="f"><span class="t dm">DM</span> EU (one for all) = <span class="t beg">Beg WIP</span> × (1 − DM %) + Started and completed (X1 + X2 + X3) + <span class="t wip">End WIP</span> × DM %</div><div class="f">Started and completed X1 = <span class="t done">Completed</span> X1 − <span class="t beg">Beg WIP</span></div><div class="f"><span class="t cc">CC</span> EU of X1 = <span class="t beg">Beg WIP</span> × (1 − CC %) + Started and completed X1</div><div class="f"><span class="t cc">CC</span> EU of X2 = Started and completed X2</div><div class="f"><span class="t cc">CC</span> EU of X3 = Started and completed X3 + <span class="t wip">End WIP</span> × CC %</div><div class="f">DM is only in the first operation (if added at the start). Later operations have CC only.</div><div class="warn"><b>Note:</b> S&amp;C of X2 = Completed X2, and S&amp;C of X3 = Completed X3.</div></div></div></div>
 <div class="card"><div class="step"><div class="num op-n">3</div><div><b class="ttl">DM per unit and CC per unit</b><div class="f"><span class="t dm">DM/u</span> = Total DM cost ÷ DM EU <span class="cap">(one number for all products)</span></div><div class="f"><span class="t cc">CC/u</span> of X1 = X1 CC cost ÷ X1 CC EU</div><div class="f"><span class="t cc">CC/u</span> of X2 = X2 CC cost ÷ X2 CC EU</div><div class="f"><span class="t cc">CC/u</span> of X3 = X3 CC cost ÷ X3 CC EU</div></div></div></div>
 <div class="card"><div class="step"><div class="num op-n">4</div><div><b class="ttl">Total cost per unit of each product</b><div class="f">Product cost/u = <span class="t dm">DM/u</span> + <span class="t cc">CC/u</span> of that product</div><div class="f">With 2 operations: Product cost/u = <span class="t dm">DM/u</span> + <span class="t cc">CC/u</span> (A) + <span class="t cc">CC/u</span> (B)</div></div></div></div>
 <div class="card"><div class="step"><div class="num op-n">5</div><div><b class="ttl">Assign the cost (same as FIFO)</b><div class="f">Each product uses <b>its own</b> cost per unit.</div><div class="f"><span class="t done">Completed X1</span> = Beg WIP cost + Cost to finish + Started and completed X1 × X1 cost/u</div><div class="f"><span class="t done">Completed X2</span> = X2 units × X2 cost/u</div><div class="f"><span class="t wip">End WIP (X3)</span> = (End WIP × DM % × <span class="t dm">DM/u</span>) + (End WIP × CC % × X3 <span class="t cc">CC/u</span>)</div></div></div></div>
-<h3>Tiny example</h3>
-<div class="given">
-<div class="box"><span class="t beg">Beg WIP</span><b>X1: 10 units</b>CC 50% done</div>
-<div class="box"><b>Started</b>X1 20, X2 30, X3 40</div>
-<div class="box"><span class="t wip">End WIP</span><b>X3: 10 units</b>DM 100%, CC 50%</div>
-<div class="box"><b>Costs</b>DM $180<br>CC: X1 $50, X2 $90, X3 $175</div>
-</div>
-<div class="card"><p>Completed: X1 = 10 + 20 = 30 · X2 = 30 · X3 = 40 − 10 = 30</p>
-<p><span class="t dm">DM</span> EU = 0 + (20 + 30 + 30) + 10 = <b>90</b> → <span class="t dm">DM/u</span> = 180 ÷ 90 = <b>$2</b></p>
-<p><span class="t cc">CC</span> EU: X1 = (10 × 50%) + 20 = <b>25</b> · X2 = <b>30</b> · X3 = 30 + (10 × 50%) = <b>35</b></p>
-<p><span class="t cc">CC/u</span>: X1 = 50 ÷ 25 = <b>$2</b> · X2 = 90 ÷ 30 = <b>$3</b> · X3 = 175 ÷ 35 = <b>$5</b></p></div>
-<div class="res" style="grid-template-columns:1fr 1fr 1fr">
-<div style="background:var(--donebg);color:var(--done)">X1 cost/u<span class="n">$4</span></div>
-<div style="background:var(--donebg);color:var(--done)">X2 cost/u<span class="n">$5</span></div>
-<div style="background:var(--donebg);color:var(--done)">X3 cost/u<span class="n">$7</span></div></div>
-<div class="chk">Each product = $2 (DM) + its own CC/u</div>
 <!-- ============ JOINT ============ -->
 <div class="band jt"><h2>Part 6: Joint Costing</h2><p>One input makes several products at the same time.</p></div>
 <div class="flow"><span class="t jc">Joint input</span> → <span class="t jc">Common process (joint cost)</span> → <span class="t wip">Split-off point</span> → <span class="t sc">Separate processing (separable cost)</span> → <span class="t done">Final sale</span></div>
@@ -352,22 +233,15 @@ p{margin:6px 0}
 <div class="card"><div class="step"><div class="num jt-n">3</div><div><b class="ttl">Cost per unit</b><div class="f">Cost/u = (Allocated <span class="t jc">Joint cost</span> + <span class="t sc">Separable cost</span>) ÷ Final units produced</div></div></div></div>
 <div class="card"><div class="step"><div class="num jt-n">4</div><div><b class="ttl">Ending inventory</b><div class="f">End units = Beg inventory + Production − Sold units</div><div class="f">End inventory value = End units × Cost/u</div></div></div></div>
 <div class="card"><div class="step"><div class="num jt-n">5</div><div><b class="ttl">Income statement</b><div class="f">Revenue = Sold units × Selling price</div><div class="f">COGS = Sold units × Cost/u</div><div class="f">Gross profit = Revenue − COGS</div></div></div></div>
-<h3>Tiny example (joint cost $100)</h3>
-<div class="given">
-<div class="box"><b>Product A</b>20 units, $3 at split-off</div>
-<div class="box"><b>Product B</b>80 units, $0.50 at split-off</div>
-</div>
-<div class="card"><p><b>Physical:</b> A = 20 ÷ 100 = 20% → <b>$20</b> · B = 80% → <b>$80</b> · cost/u = $1 for both</p>
-<p><b>Sales value:</b> A = 20 × $3 = $60 · B = 80 × $0.50 = $40 → A 60% = <b>$60</b>, B 40% = <b>$40</b> → cost/u A $3, B $0.50</p></div>
-<div class="given">
-<div class="box"><b>NRV case: A</b>20 units, final value $80, separable $20</div>
-<div class="box"><b>NRV case: B</b>40 units, final value $50, separable $10</div>
-</div>
-<div class="card"><p>NRV: A = 80 − 20 = <b>60</b> · B = 50 − 10 = <b>40</b> · total 100 → shares 60% and 40%</p>
-<p>Allocated: A = <b>$60</b> · B = <b>$40</b></p>
-<p>Cost/u: A = (60 + 20) ÷ 20 = <b>$4</b> · B = (40 + 10) ÷ 40 = <b>$1.25</b></p>
-<p>If A sold 15 units: End units = 20 − 15 = 5 → value = 5 × $4 = <b>$20</b></p></div>
-<div class="chk">Allocated joint costs always add up to the joint cost: $60 + $40 = $100</div>
+<h3 style="color:var(--jc)">Byproduct rule</h3>
+<div class="card"><div class="step"><div class="num jt-n">★</div><div><b class="ttl">Byproduct (low sales value)</b><div class="f">Do not give the byproduct a share of the <span class="t jc">Joint cost</span>.</div><div class="f">Byproduct NRV = Sales value − Separable cost − Selling expenses paid by the seller</div><div class="f"><span class="t jc">Joint cost</span> for main/joint products = <span class="t jc">Joint cost</span> − Byproduct NRV</div></div></div></div>
+<h3 style="color:var(--jc)">Incremental revenue, cost and profit</h3>
+<div class="card"><div class="step"><div class="num jt-n">1</div><div><b class="ttl">Incremental revenue</b><div class="f">Final sales value − Sales value at split-off</div></div></div></div>
+<div class="card"><div class="step"><div class="num jt-n">2</div><div><b class="ttl">Incremental cost</b><div class="f"><span class="t sc">Separable cost</span> + any extra selling expenses paid by the seller</div></div></div></div>
+<div class="card"><div class="step"><div class="num jt-n">3</div><div><b class="ttl">Incremental profit</b><div class="f">Incremental revenue − Incremental cost</div><div class="f"><b>Positive</b> → process further. <b>Negative</b> → sell at split-off.</div></div></div></div>
+<div class="warn"><b>Remember:</b> ignore the <span class="t jc">Joint cost</span> in this decision.</div>
+<h3 style="color:var(--jc)">Who pays the selling expenses?</h3>
+<div class="card"><div class="step"><div class="num jt-n">★</div><div><b class="ttl">Check this before finding NRV</b><div class="f"><b>Seller pays</b> → subtract them: NRV = Sales value − Separable cost − Selling expenses</div><div class="f"><b>Buyer pays</b> → do not subtract them: NRV = Sales value − Separable cost</div></div></div></div>
 </main>
 </body>
 </html>
